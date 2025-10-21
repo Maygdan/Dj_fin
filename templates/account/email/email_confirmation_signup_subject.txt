@@ -1,0 +1,1 @@
+Добро пожаловать, {{ user.username }}! Подтвердите ваш email на {{ site.name }}

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {%load static%}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удалить пост</title>
+    <link rel="stylesheet" href="{% static 'css/style3.css' %}">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Вы действительно хотите удалить пост: {{ del.title }} ?</h2>
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn-submit">Удалить</button>
+        </form>
+        <a href="{% url 'list' %}" class="btn-link">Вернутьcя назад</a>
+    </div>
+    
+</body>
+</html>

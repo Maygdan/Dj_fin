@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/style2.css' %}">
+    <script>
+        function showResponseForm() {
+            const form = document.getElementById('response-form');
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+    </script>
+</head>
+<body>
+    <h1 class="post-detail-title">{{ post.title }}</h1>
+    
+    <div class="post-detail">
+        {% if post.image %}
+            <img src="{{ post.image.url }}" alt="Изображение" class="post-detail-media">
+        {% endif %}
+        
+        {% if post.video %}
+            <video controls class="post-detail-media">
+                <source src="{{ post.video.url }}" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+        {% endif %}
+        
+        <div class="post-detail-text">
+            <p>{{ post.text }}</p>
+        </div>
+        
+        <div class="post-detail-footer">
+            <div class="footer-right">
+                <div class="categories">
+                    {% for category in post.category.all %}
+                        #{{ category.name }}
+                    {% endfor %}
+                </div>
+                <div class="author-date">
+                    <span><strong>Автор:</strong> {{ post.author.username }}</span>
+                    <span><strong>Дата публикации:</strong> {{ post.date|date:"F Y" }}</span>
+                </div>
+            </div>
+        </div>
+        
+        {% if can_respond %}
+            <div class="response-section">
+                <button type="button" onclick="showResponseForm()" class="submit-button">Откликнуться</button>
+                <div id="response-form" style="display:none; margin-top: 10px;">
+                    <form method="post" action="{% url 'add_response' post.id %}">
+                        {% csrf_token %}
+                        {{ response_form.as_p }}  <!-- ИСПРАВЛЕНО: response_form вместо form -->
+                        <button type="submit" class="btn btn-primary">Отправить отклик</button>
+                        <button type="button" onclick="showResponseForm()" class="btn btn-secondary">Отмена</button>
+                    </form>
+                </div>
+            </div>
+        {% endif %}
+        
+        {% if user == post.author or user.is_superuser or user.is_staff %}
+            <div class="action-buttons">
+                <a href="{% url 'edit' post.id %}" class="back-button">Редактировать пост</a>
+                <a href="{% url 'del' post.id %}" class="back-button">Удалить пост</a>
+            </div>
+        {% endif %}
+        
+        <div class="back-button-container">
+            <a href="{% url 'list' %}" class="back-button">Вернуться к списку</a>
+        </div>
+        
+        
+        {% if responses %}
+            <h3>Отклики на этот пост:</h3>
+            {% for response in responses %}
+                <div class="response-item">
+                    <p><strong>{{ response.user.username }}:</strong> {{ response.text }}</p>
+                    <small>{{ response.created_at|date:"d.m.Y H:i" }}</small>
+                    {% if response.accepted %}<span style="color:green;">(Принято)</span>{% endif %}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+</body>
+</html>
+

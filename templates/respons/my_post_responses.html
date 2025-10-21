@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отклики на мои посты</title>
+    <link rel="stylesheet" href="{% static 'css/style2.css' %}">
+</head>
+<body>
+    <h1 class="responses-title">Отклики на мои посты</h1>
+    
+    <!-- Фильтр по постам -->
+    <form method="get" class="filter-form">
+        <input type="text" name="post_query" value="{{ post_query }}" placeholder="Поиск по названию поста...">
+        <button type="submit" class="btn btn-primary">Фильтровать</button>
+        <a href="{% url 'my_post_responses' %}" class="btn btn-secondary">Сбросить</a>
+    </form>
+    
+    <div class="responses-list">
+        {% for response in responses %}
+            <div class="response-item">
+                <div class="response-header">
+                    <span><strong>Пост:</strong> <a href="{% url 'detail' response.post.id %}">{{ response.post.title }}</a></span>
+                    <span><strong>От кого:</strong> {{ response.user.username }}</span>
+                    <span><strong>Дата:</strong> {{ response.created_at|date:"d.m.Y H:i" }}</span>
+                    {% if response.accepted %}<span style="color:green;">(Принято)</span>{% endif %}
+                </div>
+                <div class="response-text">
+                    <p>{{ response.text }}</p>
+                    <div class="actions">
+                        {% if not response.accepted %}
+                            <a href="{% url 'accept_response' response.id %}" class="btn btn-success">Принять</a>
+                        {% endif %}
+                        <a href="{% url 'delete_response' response.id %}" class="btn btn-danger" onclick="return confirm('Удалить отклик?')">Удалить</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="no-responses">Нет откликов на ваши посты.</p>
+        {% endfor %}
+    </div>
+    
+    <!-- Пагинация (если используешь) -->
+    {% if is_paginated %}
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Предыдущая</a>
+            {% endif %}
+            <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Следующая</a>
+            {% endif %}
+        </div>
+    {% endif %}
+    
+    <div class="back-button-container">
+        <a href="{% url 'list' %}" class="back-button">Вернуться к списку постов</a>
+    </div>
+</body>
+</html>
+

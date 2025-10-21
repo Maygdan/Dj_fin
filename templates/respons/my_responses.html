@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои отклики</title>
+    <link rel="stylesheet" href="{% static 'css/style2.css' %}">
+</head>
+<body>
+
+    <h1 class="responses-title">Мои отклики</h1>
+    
+    <div class="responses-list">
+        {% for response in responses %}
+            <div class="response-item">
+                <div class="response-header">
+                    <span><strong>Пост:</strong> <a href="{% url 'detail' response.post.id %}">{{ response.post.title }}</a></span>
+                    <span><strong>Дата:</strong> {{ response.created_at|date:"d.m.Y H:i" }}</span>
+                </div>
+                <div class="response-text">
+                    <h3>Сообщение</h3>
+                    <p>{{ response.text }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p class="no-responses">Вы не откликнулись ни на один пост.</p>
+        {% endfor %}
+    </div>
+    
+    <div class="back-button-container">
+        <a href="{% url 'list' %}" class="back-button">Вернуться к списку постов</a>
+    </div>
+</body>
+</html>
+

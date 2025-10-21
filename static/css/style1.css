@@ -1,0 +1,290 @@
+/* Основные стили для медиа-контейнера и карточек постов */
+.media-container {
+    height: 250px; /* Заполняет всю высоту левой колонки (растягивается автоматически) */
+    min-height: 250px; /* Минимальная высота, чтобы карточка не была слишком маленькой */
+    overflow: hidden;
+    border-radius: 0.25rem 0 0 0.25rem; /* Скругление слева */
+    position: relative; /* Для лучшего позиционирования содержимого */
+    transition: all 0.3s ease; /* Плавный переход для hover */
+    display: flex; /* Flex для центрирования, если нужно */
+    align-items: stretch; /* Растягивает содержимое на всю высоту */
+    
+}
+
+.media-collage {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); /* Автоматическая сетка для коллажа (если понадобится) */
+    gap: 2px;
+    height: 100%;
+    background-color: white;
+}
+
+.media-item {
+    width: 100%;
+    height: 100%;
+    object-fit: scale-down;
+    object-position: center;
+    border: 1px solid white;
+    transition: transform 0.2s ease;
+}
+
+.media-item:hover {
+    transform: scale(1.05);
+}
+
+/* Стили для одиночного медиа (фото или видео) — идеальное заполнение всей доступной области */
+.media-single {
+    width: 100% !important; /* Полная ширина контейнера */
+    height: 100% !important; /* Полная высота контейнера (теперь растягивается на всю карточку) */
+    object-fit: cover; /* Заполняет полностью, масштабируя и обрезая если нужно (без пустот и искажений) */
+    object-position: center; /* Центрирует */
+    display: block !important; /* Убирает inline-отступы */
+    margin: 0 !important; /* Убираем любые отступы */
+    padding: 0 !important; /* Убираем padding */
+    border: none; /* Убираем границы для чистоты */
+    border-radius: inherit; /* Наследует скругление от .media-container */
+    transition: transform 0.2s ease; /* Hover-эффект */
+}
+
+.media-single:hover {
+    transform: scale(1.02); /* Лёгкий зум на hover */
+}
+
+/* Специально для видео в single-режиме */
+video.media-single {
+    object-fit: cover; /* То же заполнение для видео */
+    background-color: black; /* Фон для видео, если оно не полностью покрывает */
+}
+
+/* Для случаев без медиа */
+.no-media {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    background-color: #f8f9fa;
+    color: #6c757d;
+    font-style: italic;
+    border-radius: inherit;
+    margin: 0;
+    padding: 1rem;
+}
+
+/* Стили для карточек постов (улучшение hover и теней) */
+.card-hover {
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.card-hover:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-2px);
+}
+
+.card-footer {
+    background-color: transparent !important;
+    border-top: none !important;
+}
+
+/* Стили для Bootstrap row и col в карточке — для растяжки */
+.card .row {
+    display: flex; /* Flex для равномерной высоты колонок */
+    flex-wrap: nowrap; /* Не переносить на мобильных в row (но Bootstrap переопределит) */
+    height: auto; /* Автоматическая высота на основе контента */
+}
+
+.card .col-md-3 {
+    display: flex !important; /* Flex, чтобы растянуться на высоту .col-md-9 */
+    flex-direction: column; /* Вертикальное выравнивание внутри */
+    padding: 0; /* Убираем padding от Bootstrap, если g-0 не сработал */
+}
+
+.card .col-md-9 {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Стили для пагинации (кастомизация Bootstrap) */
+.pagination .page-link {
+    color: #007bff;
+    border: 1px solid #dee2e6;
+    margin: 0 2px;
+    transition: background-color 0.2s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: #e9ecef;
+    border-color: #007bff;
+    color: #0056b3;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #343a40;
+    border-color: #343a40;
+    color: white;
+}
+
+/* Общие стили для страницы постов */
+.posts-container {
+    margin-top: 1rem;
+}
+
+.posts-container h1 {
+    color: #212529;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.text-muted {
+    font-size: 0.875rem;
+}
+
+/* Кастомные стили для footer */
+.custom-footer {
+    background-color: #343a40;
+    color: #f8f9fa;
+    padding: 2rem 0;
+    margin-top: 3rem;
+    flex-shrink: 0;
+    margin-top: auto;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.custom-footer a {
+    color: #0d6efd;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.custom-footer a:hover {
+    color: #0a58ca;
+    text-decoration: none;
+}
+
+/* Стили для sticky footer */
+html {
+    height: 100%;
+}
+
+body {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.navbar {
+    flex-shrink: 0;
+}
+
+.posts-container {
+    flex: 1;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 767.98px) {
+    .media-container {
+        height: 150px !important; /* Фиксированная высота на мобильных (медиа сверху, не растягивается) */
+        min-height: auto; /* Сбрасываем min-height */
+        border-radius: 0.25rem 0.25rem 0 0; /* Скругление сверху */
+    }
+    
+    .card .row {
+        flex-direction: column !important; /* Bootstrap уже делает, но явно */
+    }
+    
+    .card .col-md-3, 
+    .card .col-md-9 {
+        width: 100%;
+        display: block; /* Сброс flex на мобильных */
+    }
+    
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .pagination .page-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+        margin: 0 1px;
+    }
+    .custom-footer {
+        padding: 1rem 0;
+        font-size: 0.85rem;
+    }
+}
+
+/* Для планшетов */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .media-container {
+        min-height: 180px; /* Чуть меньше на планшетах */
+    }
+}
+
+/* Стили для растягивающейся поисковой формы в navbar */
+.navbar .form-control {
+    border-radius: 0.375rem; /* Лёгкое скругление */
+    border: 1px solid #ced4da;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}   
+
+.navbar .form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.navbar.form.d-flex.w-100 {
+    max-width: none; /* Убираем ограничения ширины */
+}
+
+/* Для мобильных — поиск не растягивается полностью, но остаётся удобным */
+@media (max-width: 991.98px) {
+    .navbar .nav-item.w-100 {
+        width: auto !important; /* На мобильных — нормальная ширина */
+    }
+    
+    .navbar form.d-flex.w-100 {
+        width: 100% !important;
+        margin: 0.5rem 0;
+    }
+}
+
+.social-login {
+            margin-top: 20px;
+            text-align: center;
+            padding: 10px;
+        }
+        .yandex-icon-link {
+            display: inline-block;
+            text-decoration: none;
+            margin: 5px;
+            transition: transform 0.2s ease;  /* Плавный hover */
+        }
+        .yandex-icon-link:hover {
+            transform: scale(1.1);  /* Увеличение при наведении */
+        }
+        .yandex-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;  /* Делает иконку круглой */
+            border: 2px solid #ffdb4d;  /* Рамка в цветах Яндекса */
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);  /* Тень для объёма */
+            object-fit: cover;  /* Чтобы SVG заполняла круг */
+        }
+        .yandex-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            display: block;  /* Подпись под иконкой */
+        }

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}  <!-- Замени на свой базовый шаблон, если другой -->
+
+{% block title %}Принять отклик{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">Подтверждение принятия отклика</h4>
+                </div>
+                <div class="card-body">
+                    <p class="alert alert-info">
+                        Вы уверены, что хотите принять этот отклик? Пользователь получит уведомление по email.
+                    </p>
+                    
+                    <h5>Информация об отклике:</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>Пользователь:</strong> {{ response.user.username }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Пост:</strong> {{ response.post.title }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Текст отклика:</strong> {{ response.text|truncatewords:20 }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Дата:</strong> {{ response.created_at|date:"d.m.Y H:i" }}
+                        </li>
+                        {% if response.accepted %}
+                            <li class="list-group-item text-success">
+                                <strong>Статус:</strong> Уже принято
+                            </li>
+                        {% else %}
+                            <li class="list-group-item text-warning">
+                                <strong>Статус:</strong> Ожидает
+                            </li>
+                        {% endif %}
+                    </ul>
+                    
+                    <form method="post" class="mt-4">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-success me-2">Принять отклик</button>
+                        <a href="{% url 'my_post_responses' %}" class="btn btn-secondary">Отмена</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,27 @@
+{% extends "account/base.html" %}
+
+{% block title %}Проверка Email{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body">
+                    <h2 class="card-title text-center">Проверьте ваш Email</h2>
+                    <p class="text-center">Мы отправили письмо с подтверждением на адрес <strong>{{ email }}</strong>. Пожалуйста, проверьте вашу почту и перейдите по ссылке для активации аккаунта.</p>
+                    
+                    <form method="post" action="{% url 'account_email_verification_sent' %}" class="text-center">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-secondary">Отправить письмо повторно</button>
+                    </form>
+                    
+                    <p class="text-center mt-3">
+                        <a href="{% url 'account_login' %}" class="btn btn-link">Вернуться к входу</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

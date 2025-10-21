@@ -1,0 +1,50 @@
+{% extends 'base.html' %}  <!-- Замени на свой базовый шаблон, если другой -->
+
+{% block title %}Удалить отклик{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Подтверждение удаления отклика</h4>
+                </div>
+                <div class="card-body">
+                    <p class="alert alert-warning">
+                        Вы уверены, что хотите удалить этот отклик? Это действие нельзя отменить.
+                    </p>
+                    
+                    <h5>Информация об отклике:</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <strong>Пользователь:</strong> {{ response.user.username }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Пост:</strong> {{ response.post.title }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Текст отклика:</strong> {{ response.text|truncatewords:20 }}
+                        </li>
+                        <li class="list-group-item">
+                            <strong>Дата:</strong> {{ response.created_at|date:"d.m.Y H:i" }}
+                        </li>
+                        {% if response.accepted %}
+                            <li class="list-group-item text-success">
+                                <strong>Статус:</strong> Принято (удаление снимет статус)
+                            </li>
+                        {% endif %}
+                    </ul>
+                    
+                    <form method="post" class="mt-4">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger me-2">Удалить отклик</button>
+                        <a href="{% url 'my_post_responses' %}" class="btn btn-secondary">Отмена</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
